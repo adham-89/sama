@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You Matter More Than You Think 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#090b18,#13162b,#1c1f38);
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 1px, transparent 1px),
+radial-gradient(circle at 80% 70%, rgba(255,255,255,0.12) 1px, transparent 1px),
+radial-gradient(circle at 40% 80%, rgba(255,255,255,0.08) 1px, transparent 1px);
+background-size:180px 180px;
+animation:stars 40s linear infinite;
+pointer-events:none;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-200px);}
+}
+
+section{
+padding:90px 20px;
+position:relative;
+z-index:2;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.profile{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid rgba(255,255,255,0.3);
+box-shadow:0 0 40px rgba(255,182,255,0.35);
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:64px;
+font-family:'Playfair Display',serif;
+line-height:1.2;
+background:linear-gradient(to right,#ffffff,#ffbddb,#c8c2ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+line-height:1.8;
+color:#d6d7ef;
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:14px 30px;
+border-radius:50px;
+text-decoration:none;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+color:white;
+border:1px solid rgba(255,255,255,0.15);
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.03);
+background:rgba(255,255,255,0.2);
+}
+
+.section-title{
+font-size:42px;
+font-family:'Playfair Display',serif;
+margin-bottom:25px;
+text-align:center;
+}
+
+.section-sub{
+max-width:800px;
+margin:auto;
+text-align:center;
+line-height:1.9;
+color:#d7d7e9;
+margin-bottom:40px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:22px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+padding:28px;
+border-radius:28px;
+transition:0.4s;
+box-shadow:0 10px 35px rgba(0,0,0,0.2);
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.13);
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:21px;
+color:#ffd7f1;
+}
+
+.card p{
+line-height:1.8;
+color:#ececff;
+}
+
+.timeline{
+max-width:900px;
+margin:auto;
+position:relative;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+width:2px;
+height:100%;
+background:rgba(255,255,255,0.2);
+}
+
+.timeline-item{
+width:50%;
+padding:20px 35px;
+position:relative;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+text-align:right;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-box{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:22px;
+backdrop-filter:blur(10px);
+}
+
+.timeline-box h4{
+margin-bottom:10px;
+color:#ffd7f1;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+max-width:1100px;
+margin:auto;
+}
+
+.memory{
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:20px;
+transform:rotate(-2deg);
+transition:0.4s;
+}
+
+.memory:hover{
+transform:rotate(0deg) scale(1.03);
+}
+
+.memory img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:12px;
+}
+
+.memory p{
+line-height:1.6;
+color:#f0f0ff;
+}
+
+.hearts{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:35px;
+}
+
+.heart{
+font-size:40px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.heart:hover{
+transform:scale(1.3);
+}
+
+#heartMessage{
+margin-top:30px;
+text-align:center;
+font-size:22px;
+color:#ffd8f3;
+min-height:40px;
+}
+
+.open-letters{
+max-width:900px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.letter{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:24px;
+backdrop-filter:blur(12px);
+}
+
+.letter button{
+margin-top:18px;
+padding:10px 20px;
+border:none;
+border-radius:30px;
+background:#ffd0ea;
+color:#17172c;
+font-weight:600;
+cursor:pointer;
+}
+
+.hidden-message{
+display:none;
+margin-top:20px;
+line-height:1.8;
+color:#f5f5ff;
+}
+
+.quote-wall{
+max-width:1000px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.quote{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:24px;
+font-style:italic;
+line-height:1.9;
+}
+
+.final{
+text-align:center;
+padding-bottom:120px;
+}
+
+.final h1{
+font-size:60px;
+font-family:'Playfair Display',serif;
+margin-bottom:25px;
+}
+
+.final p{
+max-width:700px;
+margin:auto;
+line-height:2;
+font-size:20px;
+color:#dcdcf0;
+}
+
+.music-player{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:999;
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 16px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:50px;
+}
+
+.music-player button{
+width:38px;
+height:38px;
+border:none;
+border-radius:50%;
+background:#ffd0ea;
+font-size:16px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+.timeline::before{
+left:10px;
+}
+
+.timeline-item,
+.timeline-item:nth-child(even),
+.timeline-item:nth-child(odd){
+width:100%;
+left:0;
+padding-left:35px;
+text-align:left;
+}
+
+.final h1{
+font-size:40px;
+}
+}
+
+/* ===== Personal Letter ===== */
+
+.personal-letter {
+  display: flex;
+  justify-content: center;
+}
+
+.letter-container {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(14px);
+  max-width: 850px;
+  padding: 50px 40px;
+  border-radius: 30px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.letter-seal {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.letter-container h2 {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 35px;
+  color: #ffd7f1;
+  font-family: 'Playfair Display', serif;
+}
+
+.letter-body p {
+  color: #f2f2ff;
+  line-height: 2;
+  margin-bottom: 24px;
+  font-size: 17px;
+}
+
+.letter-footer {
+  margin-top: 40px;
+  text-align: right;
+}
+
+.letter-footer p {
+  font-size: 22px;
+  color: #ffd7f1;
+}
+
+@media(max-width:768px){
+
+  .letter-container{
+    padding: 35px 22px;
+  }
+
+  .letter-container h2{
+    font-size: 32px;
+  }
+
+  .letter-body p{
+    font-size: 15px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  section{
+    padding:70px 18px;
+  }
+
+  /* Hero */
+
+  .hero{
+    min-height:100vh;
+    padding-top:80px;
+    padding-bottom:80px;
+  }
+
+  .profile{
+    width:140px;
+    height:140px;
+  }
+
+  .hero h1{
+    font-size:38px;
+    line-height:1.3;
+  }
+
+  .hero p{
+    font-size:16px;
+    line-height:1.8;
+  }
+
+  .btn{
+    width:100%;
+    max-width:300px;
+    text-align:center;
+  }
+
+  /* Cards */
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .card{
+    padding:24px;
+  }
+
+  /* Timeline */
+
+  .timeline-item{
+    padding-left:30px;
+    margin-bottom:25px;
+  }
+
+  .timeline-box{
+    padding:18px;
+  }
+
+  /* Memory Gallery */
+
+  .memory-grid{
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+
+  .memory img{
+    height:180px;
+  }
+
+  /* Quotes */
+
+  .quote-wall{
+    grid-template-columns:1fr;
+  }
+
+  /* Open Letters */
+
+  .open-letters{
+    grid-template-columns:1fr;
+  }
+
+  /* Daily Message */
+
+  #dailyMessage{
+    font-size:18px !important;
+    line-height:1.8 !important;
+  }
+
+  #dailyMessageBox{
+    padding:28px 20px !important;
+  }
+
+  /* Music Player */
+
+  .music-player{
+    bottom:15px;
+    right:15px;
+    padding:10px 14px;
+    transform:scale(0.95);
+  }
+
+  .music-player p{
+    font-size:13px;
+  }
+
+}
+
+/* Small Phones */
+
+@media(max-width:480px){
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .section-title{
+    font-size:28px;
+  }
+
+  .memory-grid{
+    grid-template-columns:1fr;
+  }
+
+  .memory img{
+    height:240px;
+  }
+
+  .letter-container{
+    padding:30px 18px;
+  }
+.profile{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+object-position:center;
+border:4px solid rgba(255,255,255,0.3);
+box-shadow:
+0 0 25px rgba(255,182,255,0.35),
+0 0 60px rgba(255,182,255,0.15);
+margin-bottom:25px;
+
+/* IMAGE QUALITY FIX */
+image-rendering:auto;
+filter:contrast(1.03) brightness(1.02);
+transform:translateZ(0);
+backface-visibility:hidden;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="music-player">
+<p>🌙 Calm Mode</p>
+<button id="musicBtn">▶</button>
+<audio id="song" src="song.mp3"></audio>
+</div>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<img src="profile.jpeg" class="profile">
+<h1>You Matter More Than You Think</h1>
+<p>
+Some people heal others without realizing it.<br>
+And maybe you still don't fully see how special you truly are...
+</p>
+<a href="#truth" class="btn">See Yourself Through My Eyes ✨</a>
+</div>
+</section>
+
+<section id="truth">
+<h2 class="section-title">What You Don’t See About Yourself</h2>
+<p class="section-sub">
+A7yanan el mshakel el kteer btkdb 3alena w tkhlyna nnsa emetna el ha2yeya.
+<br>F el page de ma3moola 34an tfkark enty meen w tsawy eh.
+<br>"Enty SAMA🤍 w de kfaya"
+</p>
+
+<div class="cards">
+<div class="card">
+<h3>🌸 “Enty fakra enk msh lazeeza”</h3>
+<p>
+But your presence makes conversations warmer and lighter.
+People feel comfortable around you.
+Bs enty lazeeza awy w dmk khafef w bt3mly gw naksh kda😂.
+W el nas btrta7 fe wgoodk💞
+</p>
+</div>
+
+<div class="card">
+<h3>🔋 “Enty fakra enk da3yfa”</h3>
+<p>
+Bs bel 3ks tmamn enty gamda w 3adety bkteeer w m3 zalk lesa 3ndk taqa w aml btwz3y menhom kman w btdy nsay7 w el 3adety
+be awaky aktar w aktar❤️‍🩹
+</p>
+</div>
+
+<div class="card">
+<h3>🏠 “Enty fakra enk msh kfaya”</h3>
+<p>
+Bs enty tsawy kteer awy w el nas bt7bk mtbosysh ll we7sh menhom shoofy el 2oraybeen w el aham fe 7yatk htla2y enk tsawy el
+donia leehom🌍
+</p>
+</div>
+
+<div class="card">
+<h3>💗 “Enty fakra enk tt3owady”</h3>
+<p>
+Bs mafeesh 7d y2dar ytklm zyk, yhtm zyk, ykoon albo abyad w bysa3d el nas w y2oaf gambhom w yfhamhom zyk.
+<br> Mafeesh zyk ya SAMA♥️
+</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">The Little Things About You</h2>
+<p class="section-sub">
+Asghar el tfaseel fe el nas ghaleban hya a7la 7aga feehom.
+</p>
+
+<div class="cards">
+<div class="card">
+<h3>😂 Tary2t nakshk w so2alk</h3>
+<p>
+So2alk el 3ady "3amel eh" ykhtlf kteer 3n ay 7d tany enty btkoony bttumny bgd b shakl ehtmam mokhtalf w btnkoshy
+t7sy enk usda tfoky el odamk
+</p>
+</div>
+
+<div class="card">
+<h3>🤍 Your kindness</h3>
+<p>
+Enty atyb ensan 3la el urd b3d bahaa sultan😂 btsa3dy daiman w mawgooda 3latool w most3da t3mly ay 7aga 34an tfr2y
+w dh lwa7do far2
+</p>
+</div>
+
+<div class="card">
+<h3>🧠 The way you understand people</h3>
+<p>
+Btfhamy el nas kolha bshakl msh tabee3y daiman bsma3 el ana 3ayzo lma bklmk aknk fahmany aktar mny w dh msh lya bs enty
+bt2dary t3mly dh
+</p>
+</div>
+
+<div class="card">
+<h3>♥️ Your heart</h3>
+<p>
+Msh far2a enty shayfa nfsk eh w ezay kda kda albk hyfdal abyad w 7elw
+<br> <p style="font-size: 25px;">"🤍اطيب القلوب احنها"</p>
+</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Things You Fixed Without Knowing</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-box">
+<h4>💬 You made difficult days easier</h4>
+<p>
+Sometimes one conversation from you was enough to make people better.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h4>🌙 You made someone feel understood</h4>
+<p>
+And that feeling is more important than you think.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h4>👥 You stayed</h4>
+<p>
+Even when others disappeared.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h4>✨ You became comfort</h4>
+<p>
+Without even trying to.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Reasons Why You Matter</h2>
+
+<div class="hearts">
+<span class="heart" data-msg="Because your existence genuinely affects people in a good way 💫">💖</span>
+<span class="heart" data-msg="Because your kindness is rare 🤍">🤍</span>
+<span class="heart" data-msg="Because people feel safe around you 🏠">🏠</span>
+<span class="heart" data-msg="Because you care 💞">🌸</span>
+<span class="heart" data-msg="Because the world needs soft hearts like yours ✨">✨</span>
+<span class="heart" data-msg="Because your smile is everything 🥰">🌍</span>
+</div>
+
+<p id="heartMessage"></p>
+</section>
+
+<section>
+<h2 class="section-title">Open When...</h2>
+
+<div class="open-letters">
+<div class="letter">
+<h3>🌧 Open when you feel alone</h3>
+<button onclick="toggleMessage(0)">Open Letter</button>
+<div class="hidden-message">
+Enty msh lwa7dk w 3umrk ma htkoony lwa7dk rabna by2rab el nas el kher w el sa7 ll taybeen el shabhk w atmna ab2a 7d
+mn dol w aw3dk eny hfdal mawgood
+</div>
+</div>
+
+<div class="letter">
+<h3>🖤 Open when you overthink</h3>
+<button onclick="toggleMessage(1)">Open Letter</button>
+<div class="hidden-message">
+Mhma kan btfkary fe eh rkzy "Fe eydk tghayry wla la" (7ramy aywa😂) w rkzy enk t2dary t3ady ay 7aga aw "n3ady" ay 7aga
+</div>
+</div>
+
+<div class="letter">
+<h3>🌙 Open when life feels heavy</h3>
+<button onclick="toggleMessage(2)">Open Letter</button>
+<div class="hidden-message">
+Ht3ady ftra w ht3ady w kol 7aga htkoon kwysa w a7san mn el awl w rabna hyhwn kol 7aga leeky 34an tst72y
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Memories That Felt Warm</h2>
+
+<div class="memory-grid">
+<div class="memory">
+<img src="memory1.jpeg">
+<p>"One of those moments where you looked genuinely happy 🌸"</p>
+</div>
+
+<div class="memory">
+<img src="memory2.jpeg">
+<p>"A smile that deserves protection forever 🤍"</p>
+</div>
+
+<div class="memory">
+<img src="memory3.jpeg">
+<p>"The kind of moment people remember for years ✨"</p>
+</div>
+
+<div class="memory">
+<img src="memory4.jpeg">
+<p>"You probably didn't realize how beautiful this moment was 🌙"</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Things You Need To Remember</h2>
+
+<div class="quote-wall">
+<div class="quote">
+"You don’t have to be perfect to deserve love." 💗
+</div>
+
+<div class="quote">
+"Your mind is exhausted... not worthless." 🌙
+</div>
+
+<div class="quote">
+"Healing takes time, and that’s okay." ✨
+</div>
+<br>
+<div class="quote">
+"You are still someone worth loving even on your worst days." 🤍
+</div>
+</div>
+</section>
+
+
+</section>
+
+<section>
+<h2 class="section-title">A Message For Today 🌤</h2>
+<p class="section-sub">
+Every day this page gives you a different reminder, because even on difficult days you still matter.
+</p>
+
+<div style="max-width:800px;margin:auto;">
+<div id="dailyMessageBox" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);padding:35px;border-radius:28px;backdrop-filter:blur(12px);box-shadow:0 10px 35px rgba(0,0,0,0.2);">
+<h3 style="margin-bottom:20px;color:#ffd7f1;font-size:28px;">🌙 Daily Reminder</h3>
+<p id="dailyMessage" style="font-size:22px;line-height:2;color:#f3f3ff;"></p>
+<button id="newMessageBtn" style="margin-top:25px;padding:12px 24px;border:none;border-radius:40px;background:#ffd0ea;color:#17172c;font-weight:600;cursor:pointer;">Generate Another Message ✨</button>
+</div>
+</div>
+</section>
+
+<section class="final">
+<h1>And Until You Can See Your Worth...</h1>
+<p>
+I'll keep reminding you.
+Because some people are too special to let darkness convince them otherwise.
+<br><br>
+Thank you for existing 🌙
+</p>
+
+<a href="#home" class="btn">Restart Journey ✨</a>
+</section>
+
+<script>
+const musicBtn = document.getElementById('musicBtn');
+const song = document.getElementById('song');
+let playing = false;
+
+musicBtn.addEventListener('click',()=>{
+if(!playing){
+song.play();
+musicBtn.innerHTML='⏸';
+playing=true;
+}else{
+song.pause();
+musicBtn.innerHTML='▶';
+playing=false;
+}
+});
+
+const hearts = document.querySelectorAll('.heart');
+const heartMessage = document.getElementById('heartMessage');
+
+hearts.forEach(heart=>{
+heart.addEventListener('click',()=>{
+heartMessage.innerHTML = heart.dataset.msg;
+});
+});
+
+function toggleMessage(index){
+const messages = document.querySelectorAll('.hidden-message');
+
+if(messages[index].style.display === 'block'){
+messages[index].style.display = 'none';
+}else{
+messages[index].style.display = 'block';
+}
+}
+
+const dailyMessages = [
+"You are much more important than your mind sometimes tells you 🤍",
+"Someone out there genuinely feels safer because you exist 🌸",
+"Your kindness changes people more than you realize ✨",
+"You survived every difficult day that once felt impossible 🌙",
+"Resting does not make you weak 🫶",
+"You deserve the same softness you give to others 💗",
+"The world still needs your smile, your energy, and your heart 🌤",
+"You are not difficult to love. You are simply tired 🖤",
+"People remember how comfortable you make them feel 🤍",
+"Even on your worst days, you still matter deeply 🌸",
+"You make life feel lighter for people around you ✨",
+"Your existence has already changed lives in ways you don't even know 🌙",
+"You are someone's favorite person to talk to 💬",
+"Healing takes time, and you're allowed to move slowly 🌷",
+"The way you care about people is genuinely rare 💖"
+];
+
+const dailyMessage = document.getElementById('dailyMessage');
+const newMessageBtn = document.getElementById('newMessageBtn');
+
+function generateDailyMessage(){
+const randomIndex = Math.floor(Math.random() * dailyMessages.length);
+dailyMessage.innerHTML = dailyMessages[randomIndex];
+}
+
+generateDailyMessage();
+
+newMessageBtn.addEventListener('click', generateDailyMessage);
+
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.opacity = 1;
+entry.target.style.transform = 'translateY(0px)';
+}
+});
+},{threshold:0.15});
+
+const animated = document.querySelectorAll('.card,.memory,.quote,.timeline-box,.letter');
+
+animated.forEach(el=>{
+el.style.opacity = 0;
+el.style.transform = 'translateY(40px)';
+el.style.transition = '0.8s';
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
